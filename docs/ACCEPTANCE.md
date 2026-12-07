@@ -7,7 +7,7 @@
 | 3 | Events trigger workflows | PASS | `omnis_events` + `omnis-api` lead capture; worker processes queue |
 | 4 | Persistent info | PASS | 16 `omnis_*` tables in Supabase, RLS enabled |
 | 5 | Gmail reports automatic | BLOCKED | Outbox works; Gmail API OAuth not yet configured (see GMAIL_SETUP.md). Reports queue, not lost. |
-| 6 | Dashboard works | PASS | `dashboard/` built; deploy to Vercel (see HANDOVER) |
+| 6 | Dashboard works | PASS | `dashboard/` builds (verified); Vercel project `omnis-dashboard` created + env set; connect GitHub repo in Vercel UI to deploy |
 | 7 | Failed jobs detected | PASS | `omnis_executions` + `omnis_alerts` on permanent failure |
 | 8 | Retries | PASS | Exponential-style retry up to `max_attempts=3`, idempotency keys |
 | 9 | Opportunities recorded | PASS | `omnis_opportunities` pipeline (11 stages) |
