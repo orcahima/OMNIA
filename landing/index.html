@@ -1,0 +1,7 @@
+<!doctype html><html lang="en"><head><meta charset="UTF-8"><title>OMNIS Products</title>
+<style>body{font-family:system-ui;max-width:800px;margin:40px auto;padding:0 20px} .card{border:1px solid #ddd;border-radius:12px;padding:20px;margin:16px 0} input,button{padding:10px;margin:4px} button{background:#111;color:#fff;border:0;border-radius:8px}</style></head>
+<body><h1>OMNIS Products</h1><p>Zero-cost autonomous software. Join the waitlist:</p>
+<div class="card"><form id="lead"><input name="name" placeholder="Name" required><input name="email" type="email" placeholder="Email" required><input name="company" placeholder="Company"><button>Request access</button></form><p id="msg"></p></div>
+<script>const SUPABASE_URL=''; // set after deploy
+document.getElementById('lead').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);const r=await fetch(SUPABASE_URL+'/functions/v1/omnis-api/lead',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.fromEntries(f))});document.getElementById('msg').textContent=r.ok?'Thanks! We will contact you.':'Error — try again.'}</script>
+</body></html>

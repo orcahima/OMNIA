@@ -1,0 +1,18 @@
+name: OMNIS Reports
+on:
+  schedule:
+    - cron: '0 6 * * *'   # daily 06:00 UTC briefing
+    - cron: '0 7 * * MON' # weekly Monday
+    - cron: '0 7 1 * *'   # monthly 1st
+  workflow_dispatch:
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          curl -s -X POST "${{ secrets.SUPABASE_URL }}/functions/v1/omnis-scheduler" \
+            -H "Authorization: Bearer ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}" \
+            -H "apikey: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}"
+          curl -s -X POST "${{ secrets.SUPABASE_URL }}/functions/v1/omnis-worker" \
+            -H "Authorization: Bearer ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}" \
+            -H "apikey: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}"

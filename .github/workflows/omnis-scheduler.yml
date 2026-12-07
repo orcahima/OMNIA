@@ -1,0 +1,19 @@
+name: OMNIS Scheduler
+on:
+  schedule:
+    - cron: '*/5 * * * *'   # every 5 min (free tier guardrail)
+  workflow_dispatch:
+jobs:
+  tick:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Call scheduler
+        run: |
+          curl -s -X POST "${{ secrets.SUPABASE_URL }}/functions/v1/omnis-scheduler" \
+            -H "Authorization: Bearer ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}" \
+            -H "apikey: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}"
+      - name: Call worker
+        run: |
+          curl -s -X POST "${{ secrets.SUPABASE_URL }}/functions/v1/omnis-worker" \
+            -H "Authorization: Bearer ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}" \
+            -H "apikey: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}"
